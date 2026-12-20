@@ -1,1 +1,21 @@
-<!doctype html><title>交齐了</title><a href="/health">健康检查</a>
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>交齐了 · 班级作业收交</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+<header><strong><i>✓</i> 交齐了</strong><span id="mode">班级作业收交</span><button id="home">首页</button></header>
+<main>
+<section id="landing">
+<article><small>班级作业收交助手</small><h1>还差谁没交？<br>一张名单就知道。</h1><p>给每位同学一个独立入口。作业退回后，系统会把需要补交的人放回催交名单。</p><button id="demo" class="primary">体验八人班级 →</button><button id="offline">本机演练</button><p id="resume"></p></article>
+<form id="create"><h2>发起收交</h2><label>作业名称<input required name="title" maxlength="60" placeholder="例如，数据库实验三"></label><label>截止日期<input type="date" required name="due"></label><label>应交名单 · 每行一人<textarea required rows="4" name="names" placeholder="01 陈同学&#10;02 周同学"></textarea></label><button class="primary">生成专属入口</button><p>建议使用编号或化名，请勿提交敏感材料。</p></form>
+</section>
+<section id="board" hidden>
+<div class="top"><div><small id="due"></small><h2 id="title"></h2></div><button id="reload">刷新进度</button></div>
+<div id="admin">
+<div id="stats"></div>
+<div class="panel"><nav><input id="search" type="search" aria-label="搜索名单" placeholder="搜索姓名或编号"><select id="filter" aria-label="按状态筛选"><option>全部状态</option><option>未交</option><option>待补交</option><option>待核验</option><option>已收齐</option></select><button id="export">导出 CSV</button><button id="remind" class="primary">生成催交名单</button></nav>
+<div class="row heading"><span>应交名单</span><span>收交状态</span><span>提交记录</span><span>操作</span></div><div id="rows"></div></div>
+<p id="tip">请私发每人专属链接。管理链接可查看全班，请勿发到班群。<button id="save">复制管理链接</button></p></div>
+<form id="student"><h2 id="who"></h2><p id="feedback"></p><label>作业正文或分享链接<textarea name="body" rows="6" required maxlength="2000"></textarea></label><button class="primary" id="send">提交作业</button><button type="button" id="back">返回班委视图</button></form>
+</section>
+<dialog id="box"><h2 id="caption"></h2><div id="detail"></div><footer id="actions"></footer><button id="close">关闭</button></dialog>
+<output id="msg" hidden></output>
+</main><script type="module" src="./ui.js"></script></html>
